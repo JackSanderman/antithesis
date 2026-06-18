@@ -48,8 +48,9 @@ The contract is deployed to Bradbury by the maintainer; the deploy is not part o
 
 ```ini
 live      = https://jacksanderman.github.io/antithesis/
-contract  = TBD-by-parent
-explorer  = https://explorer-bradbury.genlayer.com/
+contract  = 0xc74956f60E02B50467141080F56510969F6E79De
+explorer  = https://explorer-bradbury.genlayer.com/address/0xc74956f60E02B50467141080F56510969F6E79De
+deploy_tx = 0x66b982087bac055d554296c5c9ed5c45ad7b33009e753901eb34cb790e620b68
 faucet    = https://testnet-faucet.genlayer.foundation/
 network   = GenLayer Bradbury Testnet (chainId 0x107D)
 ```
