@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Order-paper broadsheet: ink on bone, a single verdict crimson. */
+  --bone: #f5f1e6;
+  --bone-deep: #ece6d6;
+  --ink: #15130e;
+  --ink-soft: #3a352c;
+  --ink-faint: #6f6857;
+  --crimson: #b3122c;
+  --crimson-deep: #8c0e22;
+  --rule: #cbc3ad;
+
+  --font-display: 'Zilla Slab', Georgia, serif;
+  --font-body: 'Spline Sans', system-ui, sans-serif;
+  --font-mono: 'Spline Sans Mono', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background: var(--bone);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  /* Faint vertical seam laid into the page itself, the broadsheet gutter. */
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(21, 19, 14, 0.04) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+::selection {
+  background: var(--crimson);
+  color: var(--bone);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Editorial small-caps section labels. */
+.label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.68rem;
+  color: var(--ink-faint);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+
+.hairline {
+  border-color: var(--rule);
+}
+
+.rule-top {
+  border-top: 1px solid var(--rule);
+}
+
+.rule-bottom {
+  border-bottom: 1px solid var(--rule);
+}
+
+/* The verdict stamp, an inked editorial mark. */
+.stamp {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border: 2px solid var(--ink);
+  text-transform: uppercase;
+}
+
+.stamp-crimson {
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+/* Custom cursor target: a crosshair ring that follows the pointer. */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--crimson);
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 90;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: multiply;
+  transition: width 0.18s ease, height 0.18s ease, background 0.18s ease;
+}
+
+.cursor-ring.is-active {
+  width: 44px;
+  height: 44px;
+  background: rgba(179, 18, 44, 0.08);
+}
+
+@media (max-width: 820px) {
+  .cursor-ring {
+    display: none;
+  }
+}
+
+/* Scrollbar in the broadsheet register. */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bone-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule);
+  border: 3px solid var(--bone-deep);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-faint);
+}
+
+/* Skeleton shimmer kept inside the ink-on-bone register. */
+@keyframes paperShimmer {
+  0% {
+    background-position: -480px 0;
+  }
+  100% {
+    background-position: 480px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bone-deep) 0%,
+    #e3dcc8 40%,
+    var(--bone-deep) 80%
+  );
+  background-size: 480px 100%;
+  animation: paperShimmer 1.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .cursor-ring {
+    display: none;
+  }
+}
+
+input,
+textarea,
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 2px;
+}
